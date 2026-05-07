@@ -1,0 +1,201 @@
+/* ============================================
+   DRIPKART - Theme System
+   Old Money & Gen Z Streetwear
+   ============================================ */
+
+/* --- OLD MONEY THEME (Default) --- */
+[data-theme="old-money"] {
+    /* Colors */
+    --bg-primary: #F5F0EB;
+    --bg-secondary: #EDE6DD;
+    --bg-tertiary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-overlay: rgba(26, 26, 26, 0.5);
+    --bg-nav: rgba(245, 240, 235, 0.95);
+
+    /* Text */
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B6358;
+    --text-tertiary: #9B9084;
+    --text-inverse: #F5F0EB;
+
+    /* Accent */
+    --accent: #C9A96E;
+    --accent-hover: #B8953F;
+    --accent-light: rgba(201, 169, 110, 0.15);
+    --accent-glow: rgba(201, 169, 110, 0.3);
+
+    /* Borders */
+    --border: #DDD5CB;
+    --border-light: #EDE6DD;
+    --border-dark: #C4BAB0;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(26, 26, 26, 0.06);
+    --shadow-md: 0 4px 16px rgba(26, 26, 26, 0.08);
+    --shadow-lg: 0 12px 40px rgba(26, 26, 26, 0.12);
+    --shadow-xl: 0 20px 60px rgba(26, 26, 26, 0.15);
+
+    /* Typography */
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-accent: 'Cormorant Garamond', Georgia, serif;
+    --fw-heading: 500;
+    --ls-heading: 0.04em;
+    --ls-body: 0.01em;
+    --ls-nav: 0.12em;
+
+    /* Spacing */
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-full: 50%;
+
+    /* Special */
+    --hero-gradient: linear-gradient(135deg, #F5F0EB 0%, #EDE6DD 50%, #E5DCD2 100%);
+    --card-gradient: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.03) 100%);
+    --btn-gradient: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+    --nav-blur: blur(20px);
+    --tag-bg: #F5F0EB;
+    --tag-text: #6B6358;
+    --success: #4A7C59;
+    --error: #C44536;
+    --warning: #C9A96E;
+    --info: #5B7B9A;
+}
+
+/* --- GEN Z STREETWEAR THEME --- */
+[data-theme="gen-z"] {
+    /* Colors */
+    --bg-primary: #0A0A0A;
+    --bg-secondary: #141414;
+    --bg-tertiary: #1A1A1A;
+    --bg-card: #161616;
+    --bg-overlay: rgba(0, 0, 0, 0.7);
+    --bg-nav: rgba(10, 10, 10, 0.95);
+
+    /* Text */
+    --text-primary: #F0F0F0;
+    --text-secondary: #8A8A8A;
+    --text-tertiary: #555555;
+    --text-inverse: #0A0A0A;
+
+    /* Accent */
+    --accent: #39FF14;
+    --accent-hover: #32E512;
+    --accent-light: rgba(57, 255, 20, 0.1);
+    --accent-glow: rgba(57, 255, 20, 0.25);
+
+    /* Borders */
+    --border: #2A2A2A;
+    --border-light: #1E1E1E;
+    --border-dark: #3A3A3A;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    /* Typography */
+    --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-accent: 'Space Grotesk', -apple-system, sans-serif;
+    --fw-heading: 700;
+    --ls-heading: -0.02em;
+    --ls-body: 0.01em;
+    --ls-nav: 0.08em;
+
+    /* Spacing */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 50%;
+
+    /* Special */
+    --hero-gradient: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0F0F0F 100%);
+    --card-gradient: linear-gradient(180deg, transparent 0%, rgba(57, 255, 20, 0.02) 100%);
+    --btn-gradient: linear-gradient(135deg, #39FF14 0%, #32E512 100%);
+    --nav-blur: blur(20px);
+    --tag-bg: #1A1A1A;
+    --tag-text: #8A8A8A;
+    --success: #39FF14;
+    --error: #FF3B3B;
+    --warning: #FFB800;
+    --info: #00B4D8;
+}
+
+/* --- Theme Transition Effect --- */
+.theme-transitioning {
+    animation: themeSwitch 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes themeSwitch {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Theme Toggle Button --- */
+.theme-toggle {
+    position: relative;
+    width: 120px;
+    height: 36px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.theme-toggle-slider {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: var(--text-primary);
+    border-radius: 20px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+[data-theme="gen-z"] .theme-toggle-slider {
+    transform: translateX(100%);
+}
+
+.theme-toggle-label {
+    flex: 1;
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    z-index: 2;
+    transition: color 0.4s ease;
+    user-select: none;
+}
+
+.theme-toggle-label.label-old {
+    color: var(--text-inverse);
+}
+
+.theme-toggle-label.label-genz {
+    color: var(--text-secondary);
+}
+
+[data-theme="gen-z"] .theme-toggle-label.label-old {
+    color: var(--text-secondary);
+}
+
+[data-theme="gen-z"] .theme-toggle-label.label-genz {
+    color: var(--text-inverse);
+}

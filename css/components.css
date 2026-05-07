@@ -1,0 +1,323 @@
+/* ============================================
+   DRIPKART - Components
+   ============================================ */
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s ease;
+}
+.btn:hover::before { left: 100%; }
+.btn-primary {
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    border: 1px solid var(--text-primary);
+}
+.btn-primary:hover {
+    background: transparent;
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+}
+.btn-secondary:hover {
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    transform: translateY(-2px);
+}
+.btn-accent {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border: 1px solid var(--accent);
+}
+.btn-accent:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px var(--accent-glow);
+}
+.btn-icon {
+    width: 44px; height: 44px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-icon:hover { background: var(--accent-light); color: var(--accent); }
+.btn-link {
+    padding: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+}
+.btn svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+.btn:hover svg { transform: translateX(4px); }
+.btn-lg { padding: 1.1rem 2.8rem; font-size: 0.85rem; }
+.btn-sm { padding: 0.5rem 1.2rem; font-size: 0.7rem; }
+.btn-full { width: 100%; }
+
+/* --- Product Cards --- */
+.product-card {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.product-card-image {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+.product-card-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card:hover .product-card-image img { transform: scale(1.08); }
+.product-card-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(transparent, rgba(0,0,0,0.3));
+}
+.product-card:hover .product-card-overlay { transform: translateY(0); }
+.product-card-overlay .btn {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.9);
+    color: #1A1A1A;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.7rem;
+}
+.product-card-badge {
+    position: absolute;
+    top: 0.75rem; left: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    z-index: 2;
+}
+.product-card-wishlist {
+    position: absolute;
+    top: 0.75rem; right: 0.75rem;
+    width: 36px; height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+    border: none;
+}
+.product-card-wishlist:hover { background: var(--accent); transform: scale(1.1); }
+.product-card-wishlist.active { background: #e74c3c; color: white; }
+.product-card-wishlist svg { width: 18px; height: 18px; }
+.product-card-info { padding: 1rem; }
+.product-card-name {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+.product-card-price { font-size: 0.95rem; font-weight: 600; }
+
+/* --- Form Elements --- */
+.form-group { margin-bottom: 1.5rem; }
+.form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+.form-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.form-input::placeholder { color: var(--text-tertiary); }
+
+/* --- Size Buttons --- */
+.size-options { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.size-btn {
+    min-width: 44px; height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--bg-tertiary);
+    padding: 0 0.75rem;
+}
+.size-btn:hover { border-color: var(--text-primary); }
+.size-btn.active { background: var(--text-primary); color: var(--text-inverse); border-color: var(--text-primary); }
+
+/* --- Color Dots --- */
+.color-dot {
+    width: 14px; height: 14px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.color-dot:hover, .color-dot.active { border-color: var(--text-primary); transform: scale(1.2); }
+
+/* --- Accordion --- */
+.accordion { border-top: 1px solid var(--border); }
+.accordion-item { border-bottom: 1px solid var(--border); }
+.accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.accordion-header:hover { color: var(--accent); }
+.accordion-icon { width: 20px; height: 20px; transition: transform 0.3s ease; flex-shrink: 0; }
+.accordion-item.active .accordion-icon { transform: rotate(45deg); }
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.accordion-item.active .accordion-content { max-height: 500px; }
+.accordion-body { padding-bottom: 1.2rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* --- Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-xl);
+}
+.modal-overlay.active .modal { transform: translateY(0) scale(1); }
+
+/* --- Toast Notification --- */
+.toast-container {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.toast {
+    padding: 1rem 1.5rem;
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 280px;
+}
+.toast.show { transform: translateX(0); }
+.toast-success { border-left: 3px solid var(--success); }
+.toast-error { border-left: 3px solid var(--error); }
+
+/* --- Badges --- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px; height: 20px;
+    padding: 0 6px;
+    background: var(--accent);
+    color: var(--bg-primary);
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 10px;
+}
+.badge-cart { position: absolute; top: -4px; right: -4px; animation: badgeBounce 0.3s ease; }
+@keyframes badgeBounce { 0%{transform:scale(0)} 50%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+/* --- Qty Control --- */
+.qty-control { display: flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.qty-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; background: var(--bg-tertiary); }
+.qty-btn:hover { background: var(--accent-light); }
+.qty-value { width: 40px; text-align: center; font-size: 0.9rem; font-weight: 600; border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0.4rem 0; }
+
+/* --- Empty State --- */
+.empty-state { text-align: center; padding: 4rem 2rem; }
+.empty-state svg { width: 80px; height: 80px; color: var(--text-tertiary); margin-bottom: 1.5rem; }
+.empty-state h3 { margin-bottom: 0.5rem; }
+.empty-state p { color: var(--text-secondary); margin-bottom: 1.5rem; }

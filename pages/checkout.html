@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - DRIPKART premium fashion.">
+    <title>Checkout | DRIPKART</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <div class="page-loader"><span class="loader-text">DRIPKART</span></div>
+    <div id="navbar-container"></div>
+
+    <div class="checkout-page container">
+        <h1 class="text-center reveal" style="margin-bottom:1rem;">Checkout</h1>
+        <div class="checkout-steps" id="checkout-steps"></div>
+
+        <!-- Step 1: Shipping -->
+        <div class="checkout-form-step active" id="step-1">
+            <div style="max-width:600px;margin:0 auto;" class="reveal">
+                <h3 style="margin-bottom:1.5rem;">Shipping Address</h3>
+                <form id="shipping-form" onsubmit="event.preventDefault();Checkout.submitShipping();">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" name="fullname" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-input" name="address" placeholder="Street address, apartment, etc." required>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-input" name="city" placeholder="City" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" class="form-input" name="pincode" placeholder="Pincode" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" name="phone" placeholder="10-digit mobile number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-lg">Continue to Payment</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div class="checkout-form-step" id="step-2">
+            <div style="max-width:600px;margin:0 auto;" class="reveal" id="payment-form">
+                <h3 style="margin-bottom:1.5rem;text-align:center;">Payment Method</h3>
+                <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem;">
+                    <div class="payment-option active" onclick="Checkout.selectPayment('upi')" style="display:flex;align-items:center;gap:1rem;padding:1.25rem;border:2px solid var(--accent);border-radius:var(--radius-lg);cursor:pointer;transition:all 0.3s ease;">
+                        <div style="width:40px;height:40px;background:var(--accent-light);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);">₹</div>
+                        <div><div style="font-weight:600;">UPI Payment</div><div style="font-size:0.8rem;color:var(--text-secondary);">Google Pay, PhonePe, Paytm</div></div>
+                    </div>
+                    <div class="payment-option" onclick="Checkout.selectPayment('card')" style="display:flex;align-items:center;gap:1rem;padding:1.25rem;border:2px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:all 0.3s ease;">
+                        <div style="width:40px;height:40px;background:var(--bg-secondary);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;">💳</div>
+                        <div><div style="font-weight:600;">Credit / Debit Card</div><div style="font-size:0.8rem;color:var(--text-secondary);">Visa, Mastercard, Rupay</div></div>
+                    </div>
+                    <div class="payment-option" onclick="Checkout.selectPayment('cod')" style="display:flex;align-items:center;gap:1rem;padding:1.25rem;border:2px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:all 0.3s ease;">
+                        <div style="width:40px;height:40px;background:var(--bg-secondary);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;">📦</div>
+                        <div><div style="font-weight:600;">Cash on Delivery</div><div style="font-size:0.8rem;color:var(--text-secondary);">Pay when you receive</div></div>
+                    </div>
+                </div>
+                <div id="upi-section">
+                    <div class="form-group">
+                        <label class="form-label">UPI ID</label>
+                        <input type="text" class="form-input" id="upi-id" placeholder="yourname@upi">
+                    </div>
+                </div>
+                <div class="cart-summary-row" style="display:flex;justify-content:space-between;padding:1rem;background:var(--bg-secondary);border-radius:var(--radius-md);margin-bottom:1.5rem;">
+                    <span style="font-weight:600;">Total Amount</span>
+                    <span style="font-weight:700;font-size:1.2rem;" id="checkout-total"></span>
+                </div>
+                <button class="btn btn-accent btn-full btn-lg" onclick="Checkout.processPayment()">Pay Now</button>
+            </div>
+            <div class="payment-processing" id="payment-processing" style="display:none;">
+                <div class="spinner"></div>
+                <h3>Processing Payment...</h3>
+                <p style="color:var(--text-secondary);">Please wait while we verify your payment</p>
+            </div>
+        </div>
+
+        <!-- Step 3: Confirmation -->
+        <div class="checkout-form-step" id="step-3"></div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/checkout.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(true);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(true);
+            initNavbar(); initSearch();
+            Checkout.init();
+
+            const total = Cart.getTotal();
+            const shipping = total >= 2000 ? 0 : 99;
+            const totalEl = document.getElementById('checkout-total');
+            if (totalEl) totalEl.textContent = formatPrice(total + shipping);
+
+            // Payment option highlight
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('.payment-option').forEach(o => o.style.borderColor = 'var(--border)');
+                    opt.style.borderColor = 'var(--accent)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

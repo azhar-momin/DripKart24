@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DRIPKART - Premium curated fashion by Daulat. Explore Old Money luxury and Gen Z Streetwear collections. Timeless quality, made for you.">
+    <title>DRIPKART | Premium Fashion by Daulat</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <span class="loader-text">DRIPKART</span>
+    </div>
+
+    <!-- Navbar -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tag reveal" id="hero-tag">Curated Fashion</div>
+                <h1 class="reveal" style="animation-delay:0.1s">
+                    <span class="hero-text-reveal"><span id="hero-title-1">WELCOME TO</span></span><br>
+                    <span class="hero-text-reveal"><span id="hero-title-2" style="animation-delay:0.2s">DRIPKART</span></span>
+                </h1>
+                <p class="reveal" style="animation-delay:0.3s" id="hero-subtitle">
+                    Curated fashion.<br>Timeless quality.<br>Made for you.
+                </p>
+                <div class="hero-buttons reveal" style="animation-delay:0.4s">
+                    <a href="pages/collections.html" class="btn btn-primary" id="hero-cta-1">Explore Collections</a>
+                    <a href="pages/ai-stylist.html" class="btn btn-secondary" id="hero-cta-2">AI Stylist</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image" id="hero-image">
+            <img src="assets/images/hero-old-money.png" alt="DRIPKART Fashion" id="hero-img">
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll to explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </div>
+    </section>
+
+    <!-- Values Bar -->
+    <section class="container">
+        <div class="values-bar reveal">
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                <h4>Premium Quality</h4>
+                <p>Finest fabrics, timeless craftsmanship.</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <h4>Curated Styles</h4>
+                <p>Handpicked pieces, just for you.</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <h4>Secure Shipping</h4>
+                <p>Reliable delivery, every time.</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+                <h4>Easy Returns</h4>
+                <p>Hassle-free returns within 7 days.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section container">
+        <div class="section-header reveal">
+            <div>
+                <h2>Featured</h2>
+                <p>Our most coveted pieces this season.</p>
+            </div>
+            <a href="pages/collections.html" class="btn btn-link">View All <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="product-grid stagger-children" id="featured-grid"></div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="section container">
+        <div class="section-header reveal">
+            <div>
+                <h2>Collections</h2>
+                <p>Explore our curated collections.</p>
+            </div>
+        </div>
+        <div class="collections-grid stagger-children" id="collections-grid"></div>
+    </section>
+
+    <!-- About Inline -->
+    <section class="section container">
+        <div class="about-inline">
+            <div class="about-inline-text reveal-left">
+                <h2 id="about-title">About DRIPKART</h2>
+                <p id="about-desc-1">DripKart is more than a brand. It's a mindset.</p>
+                <p id="about-desc-2">We curate timeless pieces that blend modern aesthetics with everyday confidence.</p>
+                <p><strong>Quality over everything.</strong><br>Style that speaks without trying.</p>
+                <a href="pages/about.html" class="btn btn-link" style="margin-top:1.5rem;">Our Journey <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            </div>
+            <div class="about-inline-image reveal-right">
+                <img src="assets/images/hero-old-money.png" alt="About DRIPKART" id="about-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inject navbar and footer
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(false);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(false);
+            initNavbar();
+            initSearch();
+
+            // Featured products - show 8
+            const theme = getCurrentTheme();
+            const featured = getProductsByTheme(theme).slice(0, 8);
+            document.getElementById('featured-grid').innerHTML = featured.map(p => createProductCard(p)).join('');
+            initProductCardEvents();
+
+            // Collections grid
+            renderCollections();
+
+            // Theme-specific hero content
+            updateHeroForTheme(theme);
+
+            // Listen for theme changes
+            const origSetTheme = window.setTheme;
+            window.setTheme = function(t) {
+                origSetTheme(t);
+                setTimeout(() => {
+                    updateHeroForTheme(t);
+                    const newFeatured = getProductsByTheme(t).slice(0, 8);
+                    document.getElementById('featured-grid').innerHTML = newFeatured.map(p => createProductCard(p)).join('');
+                    initProductCardEvents();
+                    renderCollections();
+                }, 300);
+            };
+        });
+
+        function updateHeroForTheme(theme) {
+            const heroImg = document.getElementById('hero-img');
+            const heroTag = document.getElementById('hero-tag');
+            const heroTitle1 = document.getElementById('hero-title-1');
+            const heroTitle2 = document.getElementById('hero-title-2');
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            const heroCta1 = document.getElementById('hero-cta-1');
+            const aboutImg = document.getElementById('about-img');
+
+            if (theme === 'gen-z') {
+                if (heroImg) heroImg.src = 'assets/images/hero-gen-z.png';
+                if (heroTag) heroTag.textContent = 'Gen Z';
+                if (heroTitle1) heroTitle1.textContent = 'BORN TO';
+                if (heroTitle2) heroTitle2.textContent = 'STAND OUT.';
+                if (heroSubtitle) heroSubtitle.innerHTML = 'Streetwear that speaks<br>louder than words.';
+                if (heroCta1) heroCta1.textContent = 'Shop Now';
+                if (aboutImg) aboutImg.src = 'assets/images/hero-gen-z.png';
+            } else {
+                if (heroImg) heroImg.src = 'assets/images/hero-old-money.png';
+                if (heroTag) heroTag.textContent = 'Curated Fashion';
+                if (heroTitle1) heroTitle1.textContent = 'WELCOME TO';
+                if (heroTitle2) heroTitle2.textContent = 'DRIPKART';
+                if (heroSubtitle) heroSubtitle.innerHTML = 'Curated fashion.<br>Timeless quality.<br>Made for you.';
+                if (heroCta1) heroCta1.textContent = 'Explore Collections';
+                if (aboutImg) aboutImg.src = 'assets/images/hero-old-money.png';
+            }
+        }
+
+        function renderCollections() {
+            const theme = getCurrentTheme();
+            const grid = document.getElementById('collections-grid');
+            const collections = theme === 'gen-z' ? [
+                { name: 'Oversized Tees', count: '120+', img: 'assets/images/product-oversized-tee.png' },
+                { name: 'Hoodies', count: '95+', img: 'assets/images/product-hoodie.png' },
+                { name: 'Cargo Pants', count: '80+', img: 'assets/images/product-cargo-pants.png' },
+                { name: 'Sneakers', count: '150+', img: 'assets/images/product-chunky-sneakers.png' },
+                { name: 'Bombers', count: '60+', img: 'assets/images/product-bomber-jacket.png' },
+                { name: 'Accessories', count: '200+', img: 'assets/images/product-oversized-tee.png' },
+            ] : [
+                { name: 'Linen Edit', count: '35', img: 'assets/images/product-linen-shirt.png' },
+                { name: 'Summer Essentials', count: '45', img: 'assets/images/product-polo-shirt.png' },
+                { name: 'Minimalism', count: '30', img: 'assets/images/product-cashmere-sweater.png' },
+                { name: 'Dark Edit', count: '25', img: 'assets/images/product-tailored-trousers.png' },
+                { name: 'Resort Wear', count: '50', img: 'assets/images/product-linen-shirt.png' },
+                { name: 'Street Classics', count: '40', img: 'assets/images/product-leather-loafers.png' },
+            ];
+            grid.innerHTML = collections.map(c => `
+                <a href="pages/collections.html" class="collection-card">
+                    <img src="${c.img}" alt="${c.name}">
+                    <div class="collection-card-overlay">
+                        <h3>${c.name}</h3>
+                        <span>${c.count} items</span>
+                    </div>
+                </a>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

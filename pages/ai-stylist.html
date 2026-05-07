@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Stylist - Get personalized outfit recommendations based on your body type and style preferences.">
+    <title>AI Stylist | DRIPKART</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <div class="page-loader"><span class="loader-text">DRIPKART</span></div>
+    <div id="navbar-container"></div>
+
+    <div class="ai-stylist-page container">
+        <!-- Hero -->
+        <div class="stylist-hero reveal">
+            <div>
+                <div class="hero-tag">AI Stylist</div>
+                <h1>Find Your<br>Style.</h1>
+                <p>Answer a few questions and get outfit recommendations just for you.</p>
+                <a href="#quiz-section" class="btn btn-accent btn-lg">Get Started <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <div class="stylist-features" style="margin-top:2rem;">
+                    <div class="stylist-feature">
+                        <div class="stylist-feature-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </div>
+                        <div>
+                            <h4>Discover Your Style</h4>
+                            <p>Find what fits your vibe</p>
+                        </div>
+                    </div>
+                    <div class="stylist-feature">
+                        <div class="stylist-feature-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Outfit Recommendations</h4>
+                            <p>Curated looks for you</p>
+                        </div>
+                    </div>
+                    <div class="stylist-feature">
+                        <div class="stylist-feature-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div>
+                            <h4>Perfect Fit</h4>
+                            <p>Styles that suit your body type</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="mannequin-container" id="mannequin-container"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div class="section" id="quiz-section">
+            <div class="text-center reveal" style="margin-bottom:3rem;">
+                <h2>Style Quiz</h2>
+                <p style="color:var(--text-secondary);">Tell us about yourself and we'll curate the perfect outfit.</p>
+            </div>
+            <div class="stylist-quiz" id="stylist-quiz"></div>
+            <div class="stylist-results" id="stylist-results" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/mannequin.js"></script>
+    <script src="../js/ai-stylist.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(true);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(true);
+            initNavbar(); initSearch();
+            Mannequin.init();
+            AIStylist.init();
+        });
+    </script>
+</body>
+</html>

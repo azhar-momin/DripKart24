@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product details - DRIPKART premium fashion.">
+    <title>Product | DRIPKART</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <div class="page-loader"><span class="loader-text">DRIPKART</span></div>
+    <div id="navbar-container"></div>
+
+    <div class="product-detail container">
+        <div class="breadcrumb reveal" style="margin-bottom:2rem;">
+            <a href="../index.html">Home</a>
+            <span class="sep">›</span>
+            <a href="collections.html">Collections</a>
+            <span class="sep">›</span>
+            <span id="breadcrumb-name"></span>
+        </div>
+
+        <div class="two-col" id="product-content"></div>
+
+        <!-- Related Products -->
+        <div class="section" id="related-section" style="display:none;">
+            <div class="section-header">
+                <div><h3>You may also like</h3></div>
+            </div>
+            <div class="product-grid stagger-children" id="related-grid"></div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        let selectedSize = null;
+        let selectedColor = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(true);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(true);
+            initNavbar(); initSearch();
+
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+            const product = getProductById(id);
+
+            if (!product) {
+                document.getElementById('product-content').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>Product not found</h3><p>This product doesn\'t exist.</p><a href="collections.html" class="btn btn-primary">Browse Collections</a></div>';
+                return;
+            }
+
+            document.title = product.name + ' | DRIPKART';
+            document.getElementById('breadcrumb-name').textContent = product.name;
+            selectedColor = product.colors[0];
+
+            document.getElementById('product-content').innerHTML = `
+                <div class="product-gallery reveal-left">
+                    <div class="product-thumbnails">
+                        <div class="product-thumb active" onclick="changeImage(this)">
+                            <img src="../${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-thumb" onclick="changeImage(this)">
+                            <img src="../${product.image}" alt="${product.name}" style="filter:brightness(0.9);">
+                        </div>
+                        <div class="product-thumb" onclick="changeImage(this)">
+                            <img src="../${product.image}" alt="${product.name}" style="filter:saturate(1.2);">
+                        </div>
+                    </div>
+                    <div class="product-main-image img-zoom">
+                        <img src="../${product.image}" alt="${product.name}" id="main-product-image">
+                    </div>
+                </div>
+
+                <div class="product-info reveal-right">
+                    ${product.badge ? `<div class="product-tag">${product.badge}</div>` : ''}
+                    <h1>${product.name}</h1>
+                    <div class="product-price">${formatPrice(product.price)}</div>
+                    <p style="font-size:0.8rem;color:var(--text-tertiary);">(Incl. of all taxes)</p>
+                    <p class="product-desc" style="margin-top:1rem;">${product.description}</p>
+
+                    <div class="product-section">
+                        <div class="product-section-label">Color: <span id="color-name" style="font-weight:400;text-transform:none;">${selectedColor}</span></div>
+                        <div style="display:flex;gap:0.5rem;">
+                            ${product.colors.map((c,i) => `
+                                <div class="color-dot ${i===0?'active':''}" style="background:${c};width:28px;height:28px;" onclick="selectColor('${c}',this)" title="${c}"></div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="product-section">
+                        <div class="product-section-label">Size: <a href="#" style="font-weight:400;text-transform:none;font-size:0.75rem;margin-left:auto;" onclick="event.preventDefault()">Size Guide</a></div>
+                        <div class="size-options">
+                            ${product.sizes.map(s => `
+                                <button class="size-btn" onclick="selectSize('${s}',this)">${s}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-full btn-lg" id="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                        <button class="btn btn-secondary btn-full" onclick="Wishlist.toggle(${product.id})">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            Add to Wishlist
+                        </button>
+                    </div>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span>Product Details</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>${product.description}</p>
+                                    <ul style="margin-top:0.75rem;padding-left:1.2rem;list-style:disc;">
+                                        <li>Premium quality material</li>
+                                        <li>Ethically sourced</li>
+                                        <li>Machine washable</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span>Shipping & Returns</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Free shipping on orders above ₹2,000. Standard delivery within 5-7 business days.</p>
+                                    <p style="margin-top:0.5rem;">Easy returns within 7 days of delivery. Items must be unworn with tags attached.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <span>Size Guide</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>S: Chest 36" | M: Chest 38" | L: Chest 40" | XL: Chest 42" | XXL: Chest 44"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Accordion handlers
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                h.addEventListener('click', () => h.parentElement.classList.toggle('active'));
+            });
+
+            // Related products
+            const related = getProductsByTheme(product.theme === 'both' ? getCurrentTheme() : product.theme)
+                .filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
+            if (related.length) {
+                document.getElementById('related-section').style.display = 'block';
+                document.getElementById('related-grid').innerHTML = related.map(p => createProductCard(p)).join('');
+                initProductCardEvents();
+            }
+        });
+
+        function selectSize(size, el) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function selectColor(color, el) {
+            selectedColor = color;
+            document.getElementById('color-name').textContent = color;
+            document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function changeImage(thumb) {
+            document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+            document.getElementById('main-product-image').src = thumb.querySelector('img').src;
+        }
+
+        function addToCart(productId) {
+            if (!selectedSize) {
+                showToast('Please select a size', 'error');
+                return;
+            }
+            Cart.addItem(productId, selectedSize, selectedColor || '');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your shopping cart - DRIPKART premium fashion.">
+    <title>Cart | DRIPKART</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <div class="page-loader"><span class="loader-text">DRIPKART</span></div>
+    <div id="navbar-container"></div>
+
+    <div class="cart-page container">
+        <div class="section-header reveal">
+            <div><h1>Your Cart <span id="cart-count-header" style="font-weight:300;font-size:0.6em;"></span></h1></div>
+            <a href="collections.html" class="btn btn-link">Continue Shopping</a>
+        </div>
+        <div id="cart-content"></div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(true);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(true);
+            initNavbar(); initSearch();
+            renderCart();
+            window.addEventListener('cartUpdated', renderCart);
+        });
+
+        function renderCart() {
+            const items = Cart.getItems();
+            const content = document.getElementById('cart-content');
+            const countHeader = document.getElementById('cart-count-header');
+            countHeader.textContent = items.length ? `(${items.length})` : '';
+
+            if (!items.length) {
+                content.innerHTML = `
+                    <div class="empty-state reveal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added anything yet.</p>
+                        <a href="collections.html" class="btn btn-primary">Browse Collections</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = Cart.getTotal();
+            const shipping = subtotal >= 2000 ? 0 : 99;
+
+            content.innerHTML = `
+                <div class="cart-layout">
+                    <div class="cart-items">
+                        ${items.map(item => {
+                            const p = getProductById(item.productId);
+                            if (!p) return '';
+                            return `
+                            <div class="cart-item reveal">
+                                <div class="cart-item-image">
+                                    <img src="../${p.image}" alt="${p.name}">
+                                </div>
+                                <div>
+                                    <div class="cart-item-name">${p.name}</div>
+                                    <div class="cart-item-meta">${item.size} / ${item.color || 'Default'}</div>
+                                    <div class="cart-item-price">${formatPrice(p.price)}</div>
+                                    <div class="qty-control" style="margin-top:0.75rem;">
+                                        <button class="qty-btn" onclick="updateItemQty(${item.productId},'${item.size}','${item.color}',${item.qty - 1})">−</button>
+                                        <div class="qty-value">${item.qty}</div>
+                                        <button class="qty-btn" onclick="updateItemQty(${item.productId},'${item.size}','${item.color}',${item.qty + 1})">+</button>
+                                    </div>
+                                </div>
+                                <button class="cart-item-remove" onclick="removeCartItem(${item.productId},'${item.size}','${item.color}')">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                                </button>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="cart-summary-row"><span>Subtotal (${Cart.getCount()} items)</span><span>${formatPrice(subtotal)}</span></div>
+                        <div class="cart-summary-row"><span>Shipping</span><span>${shipping ? formatPrice(shipping) : 'FREE'}</span></div>
+                        <div class="cart-summary-total"><span>Total</span><span>${formatPrice(subtotal + shipping)}</span></div>
+                        ${subtotal >= 2000 ? '<p style="font-size:0.8rem;color:var(--success);margin-top:0.5rem;">You saved ₹99 on shipping!</p>' : `<p style="font-size:0.8rem;color:var(--text-tertiary);margin-top:0.5rem;">Add ₹${(2000-subtotal).toLocaleString('en-IN')} more for free shipping.</p>`}
+                        <a href="checkout.html" class="btn btn-accent btn-full btn-lg">Proceed to Checkout</a>
+                        <div class="payment-icons">
+                            <span class="payment-icon">VISA</span>
+                            <span class="payment-icon">MC</span>
+                            <span class="payment-icon">UPI</span>
+                            <span class="payment-icon">Paytm</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            initScrollAnimations();
+        }
+
+        function updateItemQty(pid, size, color, qty) {
+            if (qty < 1) { removeCartItem(pid, size, color); return; }
+            Cart.updateQty(pid, size, color, qty);
+        }
+
+        function removeCartItem(pid, size, color) {
+            Cart.removeItem(pid, size, color);
+            showToast('Item removed from cart', 'success');
+        }
+    </script>
+</body>
+</html>

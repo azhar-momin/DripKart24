@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse DRIPKART's curated collections. Premium fashion from Old Money luxury to Gen Z streetwear.">
+    <title>Collections | DRIPKART</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <div class="page-loader"><span class="loader-text">DRIPKART</span></div>
+    <div id="navbar-container"></div>
+
+    <div class="container" style="padding-top:100px;">
+        <div class="section-header reveal">
+            <div>
+                <h1 id="collection-title">Collections</h1>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <span class="text-small" id="product-count"></span>
+                <select class="form-select" style="width:auto;padding:0.5rem 2rem 0.5rem 0.75rem;" id="sort-select" onchange="applySort()">
+                    <option value="default">Sort By</option>
+                    <option value="price-low">Price: Low → High</option>
+                    <option value="price-high">Price: High → Low</option>
+                    <option value="name">Name A-Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="collections-tabs" id="category-tabs"></div>
+
+        <div class="three-col">
+            <!-- Filters Sidebar -->
+            <aside class="filter-sidebar" id="filter-sidebar">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <div id="filter-categories"></div>
+                </div>
+                <div class="filter-group">
+                    <h4>Size</h4>
+                    <div class="size-options" id="filter-sizes">
+                        <button class="size-btn" onclick="toggleSizeFilter('S',this)">S</button>
+                        <button class="size-btn" onclick="toggleSizeFilter('M',this)">M</button>
+                        <button class="size-btn" onclick="toggleSizeFilter('L',this)">L</button>
+                        <button class="size-btn" onclick="toggleSizeFilter('XL',this)">XL</button>
+                        <button class="size-btn" onclick="toggleSizeFilter('XXL',this)">XXL</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4>Color</h4>
+                    <div class="filter-colors">
+                        <div class="filter-color" style="background:#0A0A0A" onclick="toggleColorFilter('#0A0A0A',this)"></div>
+                        <div class="filter-color" style="background:#F0F0F0" onclick="toggleColorFilter('#F0F0F0',this)"></div>
+                        <div class="filter-color" style="background:#D4C4A8" onclick="toggleColorFilter('#D4C4A8',this)"></div>
+                        <div class="filter-color" style="background:#4A5043" onclick="toggleColorFilter('#4A5043',this)"></div>
+                        <div class="filter-color" style="background:#8B4513" onclick="toggleColorFilter('#8B4513',this)"></div>
+                        <div class="filter-color" style="background:#87CEEB" onclick="toggleColorFilter('#87CEEB',this)"></div>
+                        <div class="filter-color" style="background:#39FF14" onclick="toggleColorFilter('#39FF14',this)"></div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-sm btn-full" onclick="clearFilters()" style="margin-top:1rem;">Clear All Filters</button>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="product-grid stagger-children" id="products-grid"></div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        let activeCategory = 'all';
+        let activeSize = null;
+        let activeColor = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(true);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(true);
+            initNavbar(); initSearch();
+
+            // Check URL params
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('cat')) activeCategory = params.get('cat');
+
+            renderCategoryTabs();
+            renderProducts();
+
+            // Theme change listener
+            const origSetTheme = window.setTheme;
+            window.setTheme = function(t) {
+                origSetTheme(t);
+                setTimeout(() => { renderCategoryTabs(); renderProducts(); }, 300);
+            };
+        });
+
+        function renderCategoryTabs() {
+            const theme = getCurrentTheme();
+            const cats = getCategories(theme);
+            const tabs = document.getElementById('category-tabs');
+            tabs.innerHTML = `<button class="collections-tab ${activeCategory==='all'?'active':''}" onclick="setCategory('all',this)">All</button>` +
+                cats.map(c => `<button class="collections-tab ${activeCategory===c?'active':''}" onclick="setCategory('${c}',this)">${c.charAt(0).toUpperCase()+c.slice(1)}</button>`).join('');
+        }
+
+        function setCategory(cat, el) {
+            activeCategory = cat;
+            document.querySelectorAll('.collections-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderProducts();
+        }
+
+        function toggleSizeFilter(size, el) {
+            activeSize = activeSize === size ? null : size;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            if (activeSize && el) el.classList.add('active');
+            renderProducts();
+        }
+
+        function toggleColorFilter(color, el) {
+            activeColor = activeColor === color ? null : color;
+            document.querySelectorAll('.filter-color').forEach(c => c.classList.remove('active'));
+            if (activeColor && el) el.classList.add('active');
+            renderProducts();
+        }
+
+        function clearFilters() {
+            activeCategory = 'all'; activeSize = null; activeColor = null;
+            document.querySelectorAll('.size-btn, .filter-color, .collections-tab').forEach(e => e.classList.remove('active'));
+            document.querySelector('.collections-tab')?.classList.add('active');
+            renderProducts();
+        }
+
+        function applySort() {
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const theme = getCurrentTheme();
+            let products = getProductsByCategory(activeCategory, theme);
+            if (activeSize) products = products.filter(p => p.sizes.includes(activeSize));
+            if (activeColor) products = products.filter(p => p.colors.includes(activeColor));
+
+            const sort = document.getElementById('sort-select').value;
+            if (sort === 'price-low') products.sort((a,b) => a.price - b.price);
+            else if (sort === 'price-high') products.sort((a,b) => b.price - a.price);
+            else if (sort === 'name') products.sort((a,b) => a.name.localeCompare(b.name));
+
+            document.getElementById('product-count').textContent = products.length + ' items';
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.length ? products.map(p => createProductCard(p)).join('') :
+                '<div class="empty-state" style="grid-column:1/-1;"><h3>No products found</h3><p>Try changing your filters.</p></div>';
+            initProductCardEvents();
+            initScrollAnimations();
+        }
+    </script>
+</body>
+</html>

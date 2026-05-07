@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="old-money">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About DRIPKART - Premium fashion curated by Daulat. Our story, values, and mission.">
+    <title>About Us | DRIPKART</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <div class="page-loader"><span class="loader-text">DRIPKART</span></div>
+    <div id="navbar-container"></div>
+
+    <div class="container">
+        <div class="about-hero">
+            <div class="reveal-left">
+                <h1 id="about-heading">About Us</h1>
+                <p id="about-p1" style="font-size:1.1rem;margin-bottom:1rem;">DripKart is more than a brand. It's a mindset.</p>
+                <p id="about-p2" style="color:var(--text-secondary);">We curate timeless pieces that blend modern aesthetics with everyday confidence.</p>
+                <p id="about-p3" style="color:var(--text-secondary);margin-top:1rem;"><strong>Quality over everything.</strong><br>Style that speaks without trying.</p>
+                <a href="#" class="btn btn-link" style="margin-top:2rem;">Our Journey <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            </div>
+            <div class="reveal-right" style="border-radius:var(--radius-lg);overflow:hidden;">
+                <img src="../assets/images/hero-old-money.png" alt="About DRIPKART" id="about-img" style="width:100%;aspect-ratio:4/5;object-fit:cover;">
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div class="values-bar reveal" style="margin:4rem 0;">
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                <h4>Premium Quality</h4>
+                <p>Finest fabrics, timeless craftsmanship.</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                <h4>Curated Styles</h4>
+                <p>Handpicked pieces, just for you.</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <h4>Secure Shipping</h4>
+                <p>Reliable delivery, every time.</p>
+            </div>
+            <div class="value-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+                <h4>Easy Returns</h4>
+                <p>Hassle-free returns within 7 days.</p>
+            </div>
+        </div>
+
+        <!-- Made By -->
+        <div class="section text-center reveal">
+            <h2 style="margin-bottom:1rem;">Made by Daulat</h2>
+            <p style="color:var(--text-secondary);max-width:500px;margin:0 auto;">
+                A BCA final year project combining passion for fashion and web development. 
+                Every line of code, every pixel, crafted with dedication.
+            </p>
+            <div style="margin-top:2rem;">
+                <a href="collections.html" class="btn btn-primary">Explore Collections</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/wishlist.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navbar-container').innerHTML = getNavbarHTML(true);
+            document.getElementById('footer-container').innerHTML = getFooterHTML(true);
+            initNavbar(); initSearch();
+
+            updateAboutForTheme(getCurrentTheme());
+            const origSetTheme = window.setTheme;
+            window.setTheme = function(t) {
+                origSetTheme(t);
+                setTimeout(() => updateAboutForTheme(t), 300);
+            };
+        });
+
+        function updateAboutForTheme(theme) {
+            const img = document.getElementById('about-img');
+            const p1 = document.getElementById('about-p1');
+            const p2 = document.getElementById('about-p2');
+            if (theme === 'gen-z') {
+                if (img) img.src = '../assets/images/hero-gen-z.png';
+                if (p1) p1.textContent = 'DripKart is built for the new generation.';
+                if (p2) p2.textContent = 'We create streetwear that represents who you are and what you believe in. Bold. Unfiltered. Real.';
+            } else {
+                if (img) img.src = '../assets/images/hero-old-money.png';
+                if (p1) p1.textContent = 'DripKart is more than a brand. It\'s a mindset.';
+                if (p2) p2.textContent = 'We curate timeless pieces that blend modern aesthetics with everyday confidence.';
+            }
+        }
+    </script>
+</body>
+</html>
